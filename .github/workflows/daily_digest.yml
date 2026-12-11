@@ -2,7 +2,7 @@ name: Daily Financial Report Digest
 
 on:
   schedule:
-    - cron: '0 23 * * *'
+    - cron: '15 23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -31,14 +31,14 @@ jobs:
       - name: Run report digest script
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-2.5-flash
+          GEMINI_MODEL: gemini-3.5-flash-lite
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
           EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
           STATE_PATH: seen_reports.json
-          SEND_WHEN_EMPTY: 'false'
+          SEND_WHEN_EMPTY: 'true'
         run: python report_digest.py
 
       - name: Commit updated seen_reports.json
